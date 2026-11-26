@@ -1,13 +1,18 @@
 <!DOCTYPE html><html lang="zh-Hans" data-ui-lang="zh"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>maskable — 截图隐私处理，全程在你的设备上</title><meta name="description" content="maskable：图片自动马赛克、打码与高级标注工具。本地识别手机号、身份证、银行卡、二维码、人像与聊天头像，一点即可打码，图片不上传。"><link rel="canonical" href="https://dama.cam/"><!-- iOS Safari 的系统「智能 App 横幅」：系统自己画，已安装时显示「打开」 --><meta name="apple-itunes-app" content="app-id=6804118307"><meta name="theme-color" content="#f7f4ed" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101512" media="(prefers-color-scheme: dark)"><meta property="og:type" content="website"><meta property="og:title" content="maskable — 截图隐私处理，全程在你的设备上"><meta property="og:description" content="maskable：图片自动马赛克、打码与高级标注工具。本地识别手机号、身份证、银行卡、二维码、人像与聊天头像，一点即可打码，图片不上传。"><meta property="og:url" content="https://dama.cam/"><meta property="og:image" content="https://dama.cam/posters/zh-01-tap.webp"><link rel="icon" href="/app-icon.png"><link rel="apple-touch-icon" href="/app-icon.png"><!-- 首帧前定语言，避免先闪中文再跳英文。保持内联、无依赖。 --><script>(function(){const titles = {"zh":"maskable — 截图隐私处理，全程在你的设备上","en":"maskable — Screenshot privacy, handled on your device"};
 
     (function () {
-      var d = document.documentElement, lang = 'en';
+      var d = document.documentElement, lang = null;
       d.classList.add('js');
-      try {
-        var saved = localStorage.getItem('maskable.lang');
-        if (saved === 'zh' || saved === 'en') lang = saved;
-        else throw 0;
-      } catch (e) {
+      // App 内打开时带 ?lang=，以 App 的界面语言为准
+      var param = new URLSearchParams(location.search).get('lang');
+      if (param === 'zh' || param === 'en') lang = param;
+      if (!lang) {
+        try {
+          var saved = localStorage.getItem('maskable.lang');
+          if (saved === 'zh' || saved === 'en') lang = saved;
+        } catch (e) {}
+      }
+      if (!lang) {
         var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
         lang = nav.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
       }

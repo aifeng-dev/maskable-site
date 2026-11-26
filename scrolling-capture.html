@@ -1,0 +1,162 @@
+<!DOCTYPE html><html lang="zh-Hans" data-ui-lang="zh"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>滚动截图使用教程 — maskable</title><meta name="description" content="用 Maskable 边滑动边拼出长截图。How to capture a full-length scrolling screenshot with Maskable."><link rel="canonical" href="https://dama.cam/scrolling-capture.html"><!-- iOS Safari 的系统「智能 App 横幅」：系统自己画，已安装时显示「打开」 --><meta name="apple-itunes-app" content="app-id=6804118307"><meta name="theme-color" content="#f7f4ed" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101512" media="(prefers-color-scheme: dark)"><meta property="og:type" content="website"><meta property="og:title" content="滚动截图使用教程 — maskable"><meta property="og:description" content="用 Maskable 边滑动边拼出长截图。How to capture a full-length scrolling screenshot with Maskable."><meta property="og:url" content="https://dama.cam/scrolling-capture.html"><meta property="og:image" content="https://dama.cam/posters/zh-01-tap.webp"><link rel="icon" href="/app-icon.png"><link rel="apple-touch-icon" href="/app-icon.png"><!-- 首帧前定语言，避免先闪中文再跳英文。保持内联、无依赖。 --><script>(function(){const titles = {"zh":"滚动截图使用教程 — maskable","en":"How to Use Scrolling Screenshot — maskable"};
+
+    (function () {
+      var d = document.documentElement, lang = null;
+      d.classList.add('js');
+      // App 内打开时带 ?lang=，以 App 的界面语言为准
+      var param = new URLSearchParams(location.search).get('lang');
+      if (param === 'zh' || param === 'en') lang = param;
+      if (!lang) {
+        try {
+          var saved = localStorage.getItem('maskable.lang');
+          if (saved === 'zh' || saved === 'en') lang = saved;
+        } catch (e) {}
+      }
+      if (!lang) {
+        var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+        lang = nav.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
+      }
+      d.setAttribute('data-ui-lang', lang);
+      d.lang = lang === 'zh' ? 'zh-Hans' : 'en';
+      document.title = titles[lang];
+      window.__maskableTitles = titles;
+    })();
+  })();</script><link rel="stylesheet" href="/assets/Base.CoBmE6gw.css"><style>.legal{max-width:780px;padding-top:clamp(28px,6vw,64px);padding-bottom:24px}.legal-body{animation:legal-in .5s var(--ease-out) both}@keyframes legal-in{0%{opacity:0;transform:translateY(10px)}}.legal h1{letter-spacing:-.03em;font-size:clamp(34px,5vw,52px);font-weight:850;line-height:1.1}.legal .meta{background:var(--surface-2);color:var(--muted);border-radius:999px;margin:14px 0 28px;padding:4px 12px;font-size:14px;display:inline-block}.legal h2{border-top:1px solid var(--rule);letter-spacing:-.01em;margin:44px 0 12px;padding-top:20px;font-size:clamp(21px,2.6vw,25px);font-weight:800;line-height:1.3}.legal h3{margin:26px 0 8px;font-size:18px;font-weight:750}.legal p,.legal li{color:color-mix(in srgb, var(--ink) 86%, var(--muted))}.legal p{margin:0 0 14px}.legal ul,.legal ol{margin:0 0 16px;padding-left:1.3em}.legal li{margin:6px 0}.legal li::marker{color:var(--accent)}.legal strong{color:var(--ink);font-weight:700}.legal a{overflow-wrap:anywhere}.legal .card{background:var(--surface);border:1px solid var(--rule);border-radius:18px;margin:0 0 18px;padding:18px 20px}.legal .card p:last-child,.legal .card ul:last-child{margin-bottom:0}.legal .card--lead{background:var(--accent-surface);border-color:#0000;border-left:4px solid var(--accent)}.legal .scroll-x{border:1px solid var(--rule);background:var(--surface);border-radius:16px;margin:0 0 18px;overflow-x:auto}.legal table{border-collapse:collapse;width:100%;font-size:15px}@media (width<=480px){.legal table{font-size:14px}.legal th,.legal td{padding:10px}}.legal th,.legal td{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:12px 14px}.legal tr:last-child td{border-bottom:0}.legal th{letter-spacing:.03em;color:var(--muted);background:var(--surface-2);font-size:13px;font-weight:700}@media (prefers-reduced-motion:reduce){.legal-body{animation:none}}
+.guide .lead{color:var(--muted);margin:14px 0 8px;font-size:18px}.guide ol.steps{counter-reset:step;padding-left:0;list-style:none}.guide ol.steps li{counter-increment:step;min-height:28px;margin:12px 0;padding-left:40px;position:relative}.guide ol.steps li:before{content:counter(step);background:var(--accent-surface);width:28px;height:28px;color:var(--accent);border-radius:50%;place-items:center;font-size:14px;font-weight:800;display:grid;position:absolute;top:0;left:0}.guide .os{background:var(--surface-2);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700;display:inline-block}
+</style></head> <body> <header class="topbar" data-topbar> <div class="container topbar-inner"> <a class="brand" href="/"> <img src="/app-icon.png" width="34" height="34" alt=""> <span class="brand-text"> <span class="wordmark">mask<span>able</span></span> <span class="brand-sub" data-lang="zh">截图隐私打码 · iPhone</span><span class="brand-sub" data-lang="en">Screenshot redaction · iPhone</span> </span> </a>  <div class="spacer"></div> <div class="langs" role="group" aria-label="Language"> <button type="button" data-set-lang="zh" aria-pressed="true">中文</button> <button type="button" data-set-lang="en" aria-pressed="false">EN</button> </div> <a class="btn btn-primary" href="https://apps.apple.com/us/app/maskable-%E5%9B%BE%E7%89%87%E8%87%AA%E5%8A%A8%E9%A9%AC%E8%B5%9B%E5%85%8B-%E6%89%93%E7%A0%81%E4%B8%8E%E9%AB%98%E7%BA%A7%E6%A0%87%E6%B3%A8%E5%B7%A5%E5%85%B7/id6804118307?itscg=30200&amp;itsct=apps_box_badge&amp;mttnsubad=6804118307"> <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"></path></svg> <span class="btn-label" data-lang="zh">下载 App</span><span class="btn-label" data-lang="en">Get the App</span> <span class="visually-hidden">App Store</span> </a> </div> </header> <main id="main">  <article class="legal guide container"> <div class="legal-body" data-lang="zh" lang="zh-Hans"><h1>滚动截图使用教程</h1>
+<p class="lead">一边滑动页面，Maskable 一边把画面拼成一张完整的长截图。画面只在本机拼接，不上传，也不录声音。</p>
+
+<h2>1. 把「屏幕录制」加到控制中心</h2>
+<p>已经加过的可以跳过这一步。</p>
+<h3><span class="os">iOS 18 及以上</span></h3>
+<ol class="steps">
+  <li>从屏幕右上角向下轻扫，打开控制中心。</li>
+  <li>长按空白处，或点左上角的 <strong>+</strong>。</li>
+  <li>点「添加控制」，搜索并选择「屏幕录制」。</li>
+</ol>
+<h3><span class="os">iOS 16、17</span></h3>
+<ol class="steps">
+  <li>打开「设置」→「控制中心」。</li>
+  <li>在「更多控制」里点「屏幕录制」左边的 <strong>+</strong>。</li>
+</ol>
+
+<h2>2. 开始滚动截图</h2>
+<p>有两种开始方式，拼出来的结果一样。</p>
+<h3>在 Maskable 里开始</h3>
+<ol class="steps">
+  <li>首页左上角点「新建」→「滚动截图」→「开始滚动截图」。</li>
+  <li>在弹出的系统面板里点「开始直播」。</li>
+  <li>切到要截的 App 和页面。</li>
+</ol>
+<h3>不打开 Maskable，从控制中心开始</h3>
+<ol class="steps">
+  <li>先打开要截的页面，停在开头。</li>
+  <li>打开控制中心，<strong>长按</strong>屏幕录制按钮。</li>
+  <li>在列表里选「Maskable」，再点「开始直播」。</li>
+  <li>收起控制中心，回到要截的页面。</li>
+</ol>
+<div class="card">
+  <p>一定要长按。直接点一下屏幕录制按钮，录的是系统的普通视频，不会生成长截图。</p>
+</div>
+
+<h2>3. 慢慢滑过要截的内容</h2>
+<ul>
+  <li>屏幕顶部出现红色录制标记后再开始滑。有倒计时的系统，等倒计时结束。</li>
+  <li>一次滑一小段，前后两屏要有重叠的内容；甩得太快会接不上。</li>
+  <li>向下、向上都可以。中途可以停一下，再从停下的地方继续。</li>
+  <li>不要转动屏幕。</li>
+</ul>
+
+<h2>4. 结束</h2>
+<ul>
+  <li><strong>自动结束</strong>（默认开）：滑到底后松手，停止滚动 1 秒就自动结束。时长可以在「设置 → 滚动截图」里调整。</li>
+  <li><strong>手动结束</strong>：点屏幕顶部的红色录制标记，再点「停止」；或者在控制中心再点一下屏幕录制按钮。</li>
+</ul>
+
+<h2>5. 查看长截图</h2>
+<ul>
+  <li>打开 Maskable，点「新建」→「滚动截图」，结果就在那里，可以编辑、存到相册或丢弃。</li>
+  <li>在「设置 → 滚动截图」里打开「完成时通知」，手动结束后会收到一条通知，点它直接打开长截图。自动结束时系统会弹出提示，不再另发通知。</li>
+  <li>只保留最近一次的结果，没打开的 24 小时后自动删除。</li>
+</ul>
+
+<h2>常见问题</h2>
+<h3>长按后的列表里没有 Maskable</h3>
+<p>把「屏幕录制」从控制中心移除，再重新加回来。还是没有的话，重启手机。</p>
+<h3>选了 Maskable，但点「开始直播」没有反应</h3>
+<p>先点一下屏幕录制按钮，用系统录一段普通视频，结束后再按上面的步骤试一次。仍然不行就重启手机。</p>
+<h3>长截图只有一部分</h3>
+<p>多半是滑得太快或转了屏幕，画面接不上，只保留了连续的部分。再截一次，慢一点滑。</p>
+<h3>截出来是黑屏</h3>
+<p>一些 App 的页面禁止录屏（例如播放中的视频、部分银行和支付页面），系统给出的画面就是黑的，这类页面截不了。</p>
+<h3>辅助触控的小圆点被截进去了</h3>
+<p>开始前把它拖到屏幕边缘不会挡住内容的地方，或者暂时在「设置 → 辅助功能 → 触控 → 辅助触控」里关掉它。</p>
+</div> <div class="legal-body" data-lang="en" lang="en"><h1>How to Use Scrolling Screenshot</h1>
+<p class="lead">Scroll through a page and Maskable stitches what you see into one full-length screenshot. Everything is stitched on your iPhone. Nothing is uploaded, and no audio is recorded.</p>
+
+<h2>1. Add Screen Recording to Control Center</h2>
+<p>Skip this step if it’s already there.</p>
+<h3><span class="os">iOS 18 and later</span></h3>
+<ol class="steps">
+  <li>Swipe down from the top-right corner of the screen to open Control Center.</li>
+  <li>Touch and hold an empty area, or tap <strong>+</strong> in the top-left corner.</li>
+  <li>Tap Add a Control, then search for and choose Screen Recording.</li>
+</ol>
+<h3><span class="os">iOS 16 and 17</span></h3>
+<ol class="steps">
+  <li>Open Settings → Control Center.</li>
+  <li>Under More Controls, tap <strong>+</strong> next to Screen Recording.</li>
+</ol>
+
+<h2>2. Start Capturing</h2>
+<p>There are two ways to start. The result is the same.</p>
+<h3>From Maskable</h3>
+<ol class="steps">
+  <li>On the home screen, tap New in the top-left corner → Scrolling Screenshot → Start Capturing.</li>
+  <li>In the system panel, tap Start Broadcast.</li>
+  <li>Switch to the app and page you want to capture.</li>
+</ol>
+<h3>From Control Center, without opening Maskable</h3>
+<ol class="steps">
+  <li>Open the page you want to capture and stay at the beginning.</li>
+  <li>Open Control Center and <strong>touch and hold</strong> the Screen Recording button.</li>
+  <li>Choose Maskable from the list, then tap Start Broadcast.</li>
+  <li>Close Control Center and go back to the page.</li>
+</ol>
+<div class="card">
+  <p>Be sure to touch and hold. A single tap on the Screen Recording button makes an ordinary system video, not a long screenshot.</p>
+</div>
+
+<h2>3. Scroll Slowly Through the Content</h2>
+<ul>
+  <li>Start scrolling after the red recording indicator appears at the top of the screen. If there’s a countdown, wait for it to finish.</li>
+  <li>Scroll a little at a time so each screen overlaps the last one. Flicking too fast breaks the stitch.</li>
+  <li>You can scroll down or up. You can pause, then continue from where you stopped.</li>
+  <li>Don’t rotate the screen.</li>
+</ul>
+
+<h2>4. Stop</h2>
+<ul>
+  <li><strong>Stop Automatically</strong> (on by default): when you reach the end, lift your finger. Capture stops after 1 second without scrolling. You can change the wait in Settings → Scrolling Screenshot.</li>
+  <li><strong>Stop manually</strong>: tap the red recording indicator at the top of the screen, then tap Stop. Or tap the Screen Recording button in Control Center again.</li>
+</ul>
+
+<h2>5. View Your Long Screenshot</h2>
+<ul>
+  <li>Open Maskable and tap New → Scrolling Screenshot. Your result is there, ready to edit, save to Photos, or discard.</li>
+  <li>Turn on Notify When Done in Settings → Scrolling Screenshot. When you stop manually, you’ll get a notification. Tap it to open the long screenshot. When capture stops automatically, the system shows its own alert instead.</li>
+  <li>Only the latest result is kept. If you don’t open it, it’s deleted after 24 hours.</li>
+</ul>
+
+<h2>Troubleshooting</h2>
+<h3>Maskable isn’t in the list after touching and holding</h3>
+<p>Remove Screen Recording from Control Center and add it back. If it’s still missing, restart your iPhone.</p>
+<h3>I chose Maskable, but Start Broadcast does nothing</h3>
+<p>Tap the Screen Recording button once to make an ordinary system recording, stop it, then try the steps above again. If it still doesn’t work, restart your iPhone.</p>
+<h3>The long screenshot is only partly there</h3>
+<p>Usually you scrolled too fast or rotated the screen, so the screens stopped lining up and only the continuous part was kept. Try again and scroll more slowly.</p>
+<h3>The capture is black</h3>
+<p>Some apps block screen recording on certain pages, such as playing videos and some banking or payment screens. The system only provides a black image there, so these pages can’t be captured.</p>
+<h3>The AssistiveTouch button shows up in the capture</h3>
+<p>Before you start, drag it to an edge where it won’t cover the content, or turn it off for now in Settings → Accessibility → Touch → AssistiveTouch.</p>
+</div> </article>  </main> <footer class="site-footer"> <div class="container"> <nav data-lang="zh" aria-label="页脚"> <a href="/">首页</a> <a href="/privacy.html">隐私政策</a> <a href="/terms.html">使用条款</a> <a href="mailto:peimao918@gmail.com">peimao918@gmail.com</a> </nav><nav data-lang="en" aria-label="Footer"> <a href="/">Home</a> <a href="/privacy.html">Privacy Policy</a> <a href="/terms.html">Terms of Use</a> <a href="mailto:peimao918@gmail.com">peimao918@gmail.com</a> </nav> <p>© 2026 maskable</p> </div> </footer><script type="module">var e=document.documentElement;function t(t){e.setAttribute(`data-ui-lang`,t),e.lang=t===`zh`?`zh-Hans`:`en`;let n=window.__maskableTitles;n&&(document.title=n[t]),document.querySelectorAll(`[data-set-lang]`).forEach(e=>{e.setAttribute(`aria-pressed`,String(e.dataset.setLang===t))});try{localStorage.setItem(`maskable.lang`,t)}catch{}document.dispatchEvent(new CustomEvent(`maskable:lang`,{detail:t}))}document.querySelectorAll(`[data-set-lang]`).forEach(e=>{e.addEventListener(`click`,()=>t(e.dataset.setLang))}),t(e.getAttribute(`data-ui-lang`)||`zh`);var n=new IntersectionObserver(e=>{for(let t of e)if(t.isIntersecting){let e=t.target;if(e.classList.add(`is-in`),n.unobserve(e),e.hasAttribute(`data-reveal`)){let t=()=>e.removeAttribute(`data-reveal`);e.addEventListener(`transitionend`,n=>{n.target===e&&n.propertyName===`opacity`&&t()}),setTimeout(t,1600)}}},{rootMargin:`0px 0px -8% 0px`,threshold:.12});document.querySelectorAll(`[data-reveal], .marker`).forEach(e=>n.observe(e));var r=document.querySelector(`[data-topbar]`),i=document.createElement(`div`);i.style.cssText=`position:absolute;top:0;height:1px;width:1px;`,document.body.prepend(i),new IntersectionObserver(([e])=>r?.classList.toggle(`is-stuck`,!e.isIntersecting)).observe(i);</script> </body> </html>

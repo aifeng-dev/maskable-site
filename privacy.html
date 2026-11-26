@@ -1,13 +1,18 @@
 <!DOCTYPE html><html lang="zh-Hans" data-ui-lang="zh"> <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>隐私政策 · Privacy Policy — maskable</title><meta name="description" content="maskable 隐私政策：图片永不离开你的设备。Privacy Policy for maskable."><link rel="canonical" href="https://dama.cam/privacy.html"><!-- iOS Safari 的系统「智能 App 横幅」：系统自己画，已安装时显示「打开」 --><meta name="apple-itunes-app" content="app-id=6804118307"><meta name="theme-color" content="#f7f4ed" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#101512" media="(prefers-color-scheme: dark)"><meta property="og:type" content="website"><meta property="og:title" content="隐私政策 · Privacy Policy — maskable"><meta property="og:description" content="maskable 隐私政策：图片永不离开你的设备。Privacy Policy for maskable."><meta property="og:url" content="https://dama.cam/privacy.html"><meta property="og:image" content="https://dama.cam/posters/zh-01-tap.webp"><link rel="icon" href="/app-icon.png"><link rel="apple-touch-icon" href="/app-icon.png"><!-- 首帧前定语言，避免先闪中文再跳英文。保持内联、无依赖。 --><script>(function(){const titles = {"zh":"隐私政策 · Privacy Policy — maskable","en":"Privacy Policy · 隐私政策 — maskable"};
 
     (function () {
-      var d = document.documentElement, lang = 'en';
+      var d = document.documentElement, lang = null;
       d.classList.add('js');
-      try {
-        var saved = localStorage.getItem('maskable.lang');
-        if (saved === 'zh' || saved === 'en') lang = saved;
-        else throw 0;
-      } catch (e) {
+      // App 内打开时带 ?lang=，以 App 的界面语言为准
+      var param = new URLSearchParams(location.search).get('lang');
+      if (param === 'zh' || param === 'en') lang = param;
+      if (!lang) {
+        try {
+          var saved = localStorage.getItem('maskable.lang');
+          if (saved === 'zh' || saved === 'en') lang = saved;
+        } catch (e) {}
+      }
+      if (!lang) {
         var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
         lang = nav.toLowerCase().indexOf('zh') === 0 ? 'zh' : 'en';
       }
@@ -75,6 +80,7 @@
   <p>应用的项目文件与缓存保存在你设备的应用沙盒内，启用了系统的完整文件保护。你删除应用时，这些数据随之删除。</p>
   <p>草稿与缓存不会进入 iCloud 或电脑备份，批量处理的临时文件在退出批量时即被删除。</p>
   <p>如果你在「设置 → 默认头像」中上传了自己的图片，它会被裁成方形、缩小到 256 像素并重新编码，原图的拍摄位置等元数据不会保留。它只存于本机、不进备份，也不会被自动贴到任何人的头像上；你可以随时在设置中删除。</p>
+  <p><strong>异常诊断日志。</strong>为了在应用卡住或意外退出后帮你反馈问题，应用会在本机记下每次运行是否正常结束、主线程被卡住的时长与当时所在的页面名称，并接收系统（MetricKit）在本机生成的闪退与卡死报告。日志只含应用与系统版本、机型、时间、页面名称和程序调用栈，不含图片、识别出的文字或任何个人内容。它只存于本机、不进备份，未处理的日志 14 天后删除。应用不会自行发送它：下次打开时会询问你一次，只有你在意见反馈中选择附上并亲自发出邮件，它才会离开你的设备；发出前你可以查看全文，也可以不附或删除。</p>
   <p>崩溃报告在 Google 的服务器上保留 90 天后自动删除。</p>
 
   <h2>6. 儿童</h2>
@@ -148,6 +154,7 @@
   <p>Project files and caches live in the app’s container on your device with the system’s complete file protection enabled. Deleting the app deletes them.</p>
   <p>Drafts and caches are kept out of iCloud and computer backups. Temporary files from batch processing are deleted when you leave the batch.</p>
   <p>If you upload your own picture under Settings → Default Avatars, it is cropped square, scaled down to 256 pixels and re-encoded, so metadata such as where the original was taken is not kept. It stays on your device, is excluded from backups, and is never put on anyone’s avatar automatically; you can delete it in Settings at any time.</p>
+  <p><strong>Diagnostic log.</strong> To help you report a problem after the app freezes or quits unexpectedly, the app records on your device whether each session ended normally, how long the main thread was blocked and the name of the screen you were on, and it receives the crash and hang reports that the system (MetricKit) generates on your device. The log contains only the app and iOS versions, device model, times, screen names and program call stacks — no images, no recognized text and no personal content. It stays on your device, is excluded from backups, and is deleted after 14 days if you do nothing with it. The app never sends it by itself: the next time you open the app it asks you once, and the log only leaves your device if you choose to attach it in Feedback and send the email yourself. Before sending, you can read it in full, leave it out or delete it.</p>
   <p>Crash reports are kept on Google’s servers for 90 days and then deleted automatically.</p>
 
   <h2>6. Children</h2>
